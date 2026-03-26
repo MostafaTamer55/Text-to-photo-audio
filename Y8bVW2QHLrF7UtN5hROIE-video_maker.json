@@ -19,8 +19,8 @@
       "webhookId": "e5e54948-28f0-413b-bdbb-5e57a464f476",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     },
@@ -31,7 +31,7 @@
         "messages": {
           "messageValues": [
             {
-              "message": "  (*&^%$#@!)لا تستخدم مقدمات او خاتمات او اقتراحات أرسل فقط الرسالة المطلوبة واحذف المدة التقريبية ولا تستحدم أي رموز في النص  \nواحذف المدة الزمنية\nولا تستخدم أي رموز في الرسالة\nالمطلوب منك إنشاء نص سكربت ونص للتعليق الصوتي"
+              "message": "لا تستخدم مقدمات او خاتمات او اقتراحات أرسل فقط الرسالة المطلوبة واحذف المدة التقريبية ولا تستحدم أي رموز في النص واحذف المدة الزمنية ولا تستخدم أي رموز في الرسالة المطلوب منك إنشاء نص سكربت ونص للتعليق الصوتي"
             }
           ]
         },
@@ -60,14 +60,14 @@
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "VS24My50nqs5CqiO",
-          "name": "Google Gemini(PaLM) Api account 2"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Google Gemini Api"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "865283266",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "={{ $json.visuals }}",
         "additionalFields": {
           "appendAttribution": false
@@ -84,15 +84,15 @@
       "webhookId": "5961e649-7df2-467b-87bf-6b5542faba49",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     },
     {
       "parameters": {
         "language": "pythonNative",
-        "pythonCode": "# الكود الثاني: تقسيم النص إلى فقرات (مشاهد) وفصل التعليق الصوتي داخلياً بشكل مرن\noutput_items = []\n\n# الكلمة المفتاحية للتقسيم الأساسي للمشاهد\ndelimiter = \"المشهد\"\n\n# الكلمات المفتاحية لفصل التعليق الصوتي (تم تحديثها لتشمل \"المقطع الصوتي\" بناءً على طلبك)\naudio_keywords = [\"المقطع الصوتي\", \"الصوت\", \"التعليق الصوتي\", \"رسالة المقطع الصوتي\", \"------------التعليق الصوتي------------\", \"النص الصوتي\"]\n\nfor item in _items:\n    json_data = item.get('json', {})\n    \n    # جلب النص من مسار result -> text أو المسار المباشر\n    full_text = \"\"\n    if \"result\" in json_data and isinstance(json_data[\"result\"], dict):\n        full_text = json_data[\"result\"].get(\"text\", \"\")\n    else:\n        full_text = json_data.get('text') or json_data.get('message', '')\n\n    if not full_text:\n        continue\n\n    # تنظيف العناوين العامة مثل \"المشهد السكريبت:\"\n    if \"المشهد السكريبت:\" in full_text:\n        full_text = full_text.split(\"المشهد السكريبت:\")[1]\n\n    # تقسيم النص بناءً على كلمة \"المشهد\" أو \"(المشهد)\"\n    temp_text = full_text.replace(\"(المشهد)\", \"---SPLIT---\").replace(\"المشهد\", \"---SPLIT---\")\n    parts = temp_text.split(\"---SPLIT---\")\n\n    for part in parts:\n        clean_part = part.strip()\n        if clean_part:\n            # إعادة بناء الفقرة مع الكلمة المفتاحية\n            # lstrip(':') تنظف النقطتين الرأسيتين التي قد تظهر في بداية المقطع بعد التقسيم\n            formatted_paragraph = \"المشهد \" + clean_part.lstrip(':').strip()\n            \n            visuals = formatted_paragraph\n            audio_content = \"\"\n\n            # البحث عن كلمات التعليق الصوتي وفصل النص\n            for kw in audio_keywords:\n                # نبحث عن الكلمة سواء كانت متبوعة بنقطتين أو لا\n                if kw in formatted_paragraph:\n                    sub_parts = formatted_paragraph.split(kw)\n                    visuals = sub_parts[0].strip()\n                    # تنظيف بداية نص التعليق من النقطتين أو الفراغات\n                    audio_content = sub_parts[1].strip().lstrip(':').strip()\n                    break\n\n            output_items.append({\n                \"json\": {\n                    \"paragraph_full\": formatted_paragraph, # النص الكامل للمشهد\n                    \"visuals\": visuals,                    # الوصف البصري فقط\n                    \"audio\": audio_content                 # التعليق الصوتي فقط\n                }\n            })\n\n# إرجاع القائمة النهائية لـ n8n\nreturn output_items"
+        "pythonCode": "# الكود الثاني: تقسيم النص إلى فقرات (مشاهد) وفصل التعليق الصوتي داخلياً بشكل مرن\noutput_items = []\n\n# الكلمة المفتاحية للتقسيم الأساسي للمشاهد\ndelimiter = \"المشهد\"\n\n# الكلمات المفتاحية لفصل التعليق الصوتي\naudio_keywords = [\"المقطع الصوتي\", \"الصوت\", \"التعليق الصوتي\", \"رسالة المقطع الصوتي\", \"------------التعليق الصوتي------------\", \"النص الصوتي\"]\n\nfor item in _items:\n    json_data = item.get('json', {})\n    full_text = \"\"\n    if \"result\" in json_data and isinstance(json_data[\"result\"], dict):\n        full_text = json_data[\"result\"].get(\"text\", \"\")\n    else:\n        full_text = json_data.get('text') or json_data.get('message', '')\n\n    if not full_text: continue\n\n    if \"المشهد السكريبت:\" in full_text:\n        full_text = full_text.split(\"المشهد السكريبت:\")[1]\n\n    temp_text = full_text.replace(\"(المشهد)\", \"---SPLIT---\").replace(\"المشهد\", \"---SPLIT---\")\n    parts = temp_text.split(\"---SPLIT---\")\n\n    for part in parts:\n        clean_part = part.strip()\n        if clean_part:\n            formatted_paragraph = \"المشهد \" + clean_part.lstrip(':').strip()\n            visuals = formatted_paragraph\n            audio_content = \"\"\n            for kw in audio_keywords:\n                if kw in formatted_paragraph:\n                    sub_parts = formatted_paragraph.split(kw)\n                    visuals = sub_parts[0].strip()\n                    audio_content = sub_parts[1].strip().lstrip(':').strip()\n                    break\n            output_items.append({\"json\": {\"paragraph_full\": formatted_paragraph, \"visuals\": visuals, \"audio\": audio_content}})\nreturn output_items"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -122,14 +122,14 @@
       "webhookId": "5961e649-7df2-467b-87bf-6b5542faba49",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     },
     {
       "parameters": {
-        "chatId": "865283266",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "text": "=------------التعليق الصوتي------------\n{{ $json.audio }}",
         "additionalFields": {
           "appendAttribution": false
@@ -146,64 +146,14 @@
       "webhookId": "5961e649-7df2-467b-87bf-6b5542faba49",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     },
     {
       "parameters": {
-        "fieldsToAggregate": {
-          "fieldToAggregate": [
-            {
-              "fieldToAggregate": "audio"
-            }
-          ]
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.aggregate",
-      "typeVersion": 1,
-      "position": [
-        1024,
-        400
-      ],
-      "id": "a01ceab0-3c46-444e-8460-a404aaa991ca",
-      "name": "Aggregate"
-    },
-    {
-      "parameters": {
-        "content": "Generate Prompt",
-        "height": 432,
-        "width": 592
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        -240,
-        -32
-      ],
-      "typeVersion": 1,
-      "id": "aca62f49-3d05-44d3-8604-2d5f42e386f2",
-      "name": "Sticky Note"
-    },
-    {
-      "parameters": {
-        "content": "Send Prompt",
-        "height": 256,
-        "width": 272
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        416,
-        48
-      ],
-      "typeVersion": 1,
-      "id": "ad332db1-cc95-4679-a779-5c67c074f3eb",
-      "name": "Sticky Note1"
-    },
-    {
-      "parameters": {
-        "url": "=https://api.voicerss.org/?key=5830b5d4edbd4e6d9d20f23ced5884c8&hl=ar-sa&src={{ encodeURIComponent($json.cleaned_text) }}&r=0&c=mp3&f=16khz_128kbps_mono",
+        "url": "=https://api.voicerss.org/?key=YOUR_VOICE_RSS_KEY&hl=ar-sa&src={{ encodeURIComponent($json.cleaned_text) }}&r=0&c=mp3&f=16khz_128kbps_mono",
         "options": {
           "response": {
             "response": {
@@ -223,21 +173,8 @@
     },
     {
       "parameters": {
-        "jsCode": "/**\n * كود JavaScript مطور لتقسيم وتنظيف النص العربي داخل n8n\n * الوظيفة: تقسيم النص لفقرات (40 كلمة) مع إضافة مسمى لكل ملف صوتي لسهولة التنزيل\n */\n\nlet finalScenes = [];\nlet overallPartCounter = 1;\n\nfor (const item of items) {\n    // 1. الحصول على النص الخام\n    const rawText = item.json.result?.text || item.json.message?.text || item.json.text || \"\";\n    \n    if (!rawText) continue;\n\n    // 2. التنظيف المبدئي الشامل (Pre-Cleaning)\n    let cleanText = rawText;\n\n    // حذف وسوم \"التعليق الصوتي\" مع أي عدد من الخطوط الزخرفية\n    cleanText = cleanText.replace(/[ \\t]*[-=_ـ*]{3,}.*?التعليق الصوتي.*?[-=_ـ*]{3,}[ \\t]*/g, '');\n    \n    // حذف الجمل التوضيحية التي تظهر في السكربت\n    cleanText = cleanText.replace(/\\(?النص الذي سيُلقى\\)?/g, '');\n    cleanText = cleanText.replace(/\\(?المشهد السكربت المرئي\\)?/g, '');\n    cleanText = cleanText.replace(/\\(?نص التعليق الصوتي\\)?/g, '');\n    \n    // تنظيف البداية والنهاية من الرموز والخطوط\n    cleanText = cleanText.replace(/^[-=_ـ\\s,]+/, '').replace(/[-=_ـ\\s,]+$/, '');\n\n    /**\n     * 3. منطق التقسيم الذكي للمشاهد\n     */\n    let sceneParts = [];\n    const hasSceneKeywords = /(المشهد\\s*[:\\d]|مشهد\\s*[:\\d]|مشهد\\s*افتتاحي)/.test(cleanText);\n\n    if (hasSceneKeywords) {\n        sceneParts = cleanText.split(/(?=المشهد\\s*[:\\d]|مشهد\\s*[:\\d]|المشهد\\s*مشهد|مشهد\\s*افتتاحي)/g);\n    } else {\n        sceneParts = [cleanText]; \n    }\n\n    let currentSceneNumber = 1;\n\n    for (let part of sceneParts) {\n        let partText = part.trim();\n        \n        if (partText.length < 5) continue;\n\n        // 4. تنظيف العناوين الداخلية\n        const internalLabels = [\n            /النص الصوتي[:\\-]\\s*/g,\n            /التعليق الصوتي[:\\-]\\s*/g,\n            /السكربت المرئي[:\\-]\\s*/g,\n            /^نص[:\\-]\\s*/g,\n            /^النص[:\\-]\\s*/g,\n            /وصف المشهد[:\\-]\\s*/g\n        ];\n\n        internalLabels.forEach(label => {\n            partText = partText.replace(label, '');\n        });\n        \n        // تنظيف نهائي للنص\n        partText = partText.replace(/[\\r\\n]+/g, ' ').trim();\n        partText = partText.replace(/[^\\u0600-\\u06FF0-9a-zA-Z.,!؟() ]/g, '');\n        partText = partText.replace(/\\s+/g, ' ').trim();\n\n        if (partText.length > 5) {\n            /**\n             * 5. تقسيم الجزء إلى فقرات بحد أقصى 40 كلمة مع التسمية\n             */\n            let words = partText.split(/\\s+/);\n            const maxWords = 40; \n            let subPartCounter = 1;\n\n            if (words.length <= maxWords) {\n                let sceneLabel = String(currentSceneNumber).padStart(2, '0');\n                let partLabel = String(subPartCounter).padStart(2, '0');\n                \n                finalScenes.push({\n                    json: {\n                        cleaned_text: partText,\n                        scene_id: currentSceneNumber,\n                        file_name: `audio_scene_${sceneLabel}_part_${partLabel}.mp3`,\n                        display_name: `المشهد ${sceneLabel} - الجزء ${partLabel}`,\n                        word_count: words.length\n                    }\n                });\n            } else {\n                for (let i = 0; i < words.length; i += maxWords) {\n                    let subChunk = words.slice(i, i + maxWords).join(' ');\n                    let sceneLabel = String(currentSceneNumber).padStart(2, '0');\n                    let partLabel = String(subPartCounter).padStart(2, '0');\n\n                    finalScenes.push({\n                        json: {\n                            cleaned_text: subChunk,\n                            scene_id: currentSceneNumber,\n                            file_name: `audio_scene_${sceneLabel}_part_${partLabel}.mp3`,\n                            display_name: `المشهد ${sceneLabel} - الجزء ${partLabel}`,\n                            word_count: words.slice(i, i + maxWords).length,\n                            is_sub_part: true\n                        }\n                    });\n                    subPartCounter++;\n                }\n            }\n            currentSceneNumber++;\n        }\n    }\n}\n\n/**\n * 6. الاستبعاد الذكي (للعنوان)\n */\nif (finalScenes.length > 1) {\n    const firstText = finalScenes[0].json.cleaned_text;\n    if (firstText.length < 40 && !firstText.includes(\"مشهد\")) {\n        finalScenes = finalScenes.slice(1);\n    }\n}\n\nreturn finalScenes.length > 0 ? finalScenes : [{ json: { cleaned_text: \"نص فارغ أو غير صالح\", error: true } }];"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1472,
-        400
-      ],
-      "id": "8bff6c5f-4209-41f0-957b-5b52a107b046",
-      "name": "Code in JavaScript"
-    },
-    {
-      "parameters": {
         "operation": "sendAudio",
-        "chatId": "865283266",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "binaryData": true,
         "additionalFields": {
           "fileName": "={{ $json.display_name }}"
@@ -254,75 +191,8 @@
       "webhookId": "0ccfd44a-3bac-4ff8-8b4c-6f0e814b862f",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "content": "Text to image",
-        "height": 368,
-        "width": 1584
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        896,
-        -240
-      ],
-      "typeVersion": 1,
-      "id": "a9582188-3ba7-4ec3-be2e-abbff88d3b43",
-      "name": "Sticky Note2"
-    },
-    {
-      "parameters": {
-        "content": "Text to audio",
-        "height": 352,
-        "width": 1376
-      },
-      "type": "n8n-nodes-base.stickyNote",
-      "position": [
-        896,
-        208
-      ],
-      "typeVersion": 1,
-      "id": "c2b81874-b19f-4228-8db5-0196b3860224",
-      "name": "Sticky Note3"
-    },
-    {
-      "parameters": {
-        "jsCode": "/**\n * كود JavaScript مطور لتقسيم النص إلى مشاهد مستقلة داخل n8n\n * يقوم بالتعرف على (مشهد، المشهد، مشهد افتتاحي، مشهد: رقم)\n */\n\nlet finalScenes = [];\n\nfor (const item of items) {\n    // الحصول على النص الخام\n    const rawText = item.json.result?.text || item.json.message?.text || item.json.text || \"\";\n    \n    if (!rawText) continue;\n\n    // 1. تنظيف النص المبدئي من الزوائد العامة\n    let cleanText = rawText;\n    cleanText = cleanText.replace(/-----------التعليق الصوتي------------/g, '');\n    cleanText = cleanText.replace(/,,,,,,/g, '');\n    cleanText = cleanText.replace(/المشهد نص السكربت/g, '');\n\n    /**\n     * 2. التقسيم الذكي للمشاهد\n     * التعديل الهندي: استخدام تعبير نمطي (Regex) يبحث عن كلمة مشهد أو المشهد \n     * متبوعة بأرقام، أو نقطتين، أو حتى كلمة \"افتتاحي\"\n     */\n    const sceneParts = cleanText.split(/(?=المشهد\\s*[:\\d]|مشهد\\s*[:\\d]|المشهد\\s*مشهد|مشهد\\s*افتتاحي)/g);\n\n    for (let part of sceneParts) {\n        let partText = part.trim();\n        \n        // تجاهل الأجزاء القصيرة جداً التي لا تحتوي على محتوى حقيقي\n        if (partText.length < 15) continue;\n\n        // تنظيف المحتوى الداخلي لكل مشهد (حذف الكلمات التوضيحية المتكررة)\n        partText = partText.replace(/(النص الصوتي|التعليق الصوتي|نص|المشهد السكربت المرئي)[:\\-]\\s*/g, '');\n        \n        // إزالة الأسطر الزائدة والرموز الغريبة\n        partText = partText.replace(/[\\r\\n]+/g, ' ').trim();\n        partText = partText.replace(/[^\\u0600-\\u06FF0-9a-zA-Z.,!؟() ]/g, '');\n        partText = partText.replace(/\\s+/g, ' ').trim();\n\n        if (partText.length > 5) {\n            finalScenes.push({\n                json: {\n                    cleaned_text: partText,\n                    scene_index: finalScenes.length + 1\n                }\n            });\n        }\n    }\n}\n\n/**\n * 3. استبعاد الرسالة الأولى (العنوان أو المقدمة)\n * نقوم بحذف أول عنصر لضمان أن الإرسال يبدأ من المشهد الأول الفعلي\n */\nif (finalScenes.length > 0) {\n    // إذا كان العنصر الأول يحتوي على \"السكربت المرئي\" أو لا يبدأ بكلمة مشهد، نحذفه\n    if (finalScenes[0].json.cleaned_text.includes(\"السكربت المرئي\") || \n        !finalScenes[0].json.cleaned_text.includes(\"مشهد\")) {\n        finalScenes = finalScenes.slice(1);\n    }\n}\n\n// إرجاع المشاهد كعناصر منفصلة لتقوم n8n بمعالجتها واحدة تلو الأخرى\nreturn finalScenes;"
-      },
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1200,
-        -144
-      ],
-      "id": "fbc3e8af-602e-4845-af53-1e0ef7b9fdf7",
-      "name": "Code in JavaScript1"
-    },
-    {
-      "parameters": {
-        "chatId": "865283266",
-        "text": "={{ $json.cleaned_text }}",
-        "additionalFields": {
-          "appendAttribution": false
-        }
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        1392,
-        -144
-      ],
-      "id": "946dfe28-6b69-404a-9aaf-b401fbab55e0",
-      "name": "Send a text message4",
-      "webhookId": "5961e649-7df2-467b-87bf-6b5542faba49",
-      "credentials": {
-        "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     },
@@ -331,17 +201,13 @@
         "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
-          "value": "16pipJxwr7BGF-yxqQGJVV_xgqMr426-4XSYqhJphsjc",
-          "mode": "list",
-          "cachedResultName": "ai prompt",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16pipJxwr7BGF-yxqQGJVV_xgqMr426-4XSYqhJphsjc/edit?usp=drivesdk"
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
         },
         "sheetName": {
           "__rl": true,
           "value": "gid=0",
-          "mode": "list",
-          "cachedResultName": "Sheet1",
-          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16pipJxwr7BGF-yxqQGJVV_xgqMr426-4XSYqhJphsjc/edit#gid=0"
+          "mode": "list"
         },
         "columns": {
           "mappingMode": "defineBelow",
@@ -354,37 +220,16 @@
           ],
           "schema": [
             {
-              "id": "number",
-              "displayName": "number",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": true
-            },
-            {
               "id": "prompt",
               "displayName": "prompt",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true,
-              "removed": false
+              "type": "string"
             },
             {
               "id": "audio",
               "displayName": "audio",
-              "required": false,
-              "defaultMatch": false,
-              "display": true,
-              "type": "string",
-              "canBeUsedToMatch": true
+              "type": "string"
             }
-          ],
-          "attemptToConvertTypes": false,
-          "convertFieldsToString": false
+          ]
         },
         "options": {}
       },
@@ -398,73 +243,10 @@
       "name": "Append or update row in sheet",
       "credentials": {
         "googleSheetsOAuth2Api": {
-          "id": "g82ONnpHZw3ZS1Mh",
-          "name": "Google Sheets account 2"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Google Sheets account"
         }
       }
-    },
-    {
-      "parameters": {
-        "url": "=https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q={{ $json.result.text }}",
-        "options": {
-          "response": {
-            "response": {
-              "responseFormat": "json"
-            }
-          }
-        }
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        1584,
-        -144
-      ],
-      "id": "473e1e9f-19c9-44b7-b016-f9104078a834",
-      "name": "HTTP Request2"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 3
-          },
-          "conditions": [
-            {
-              "id": "5caf14a5-4d47-4a27-855c-1f8eba22860d",
-              "leftValue": "={{ $json[0][0] }}",
-              "rightValue": "",
-              "operator": {
-                "type": "string",
-                "operation": "notEmpty",
-                "singleValue": true
-              }
-            },
-            {
-              "id": "81394fc3-a370-4f6d-b345-aec5d07cd4af",
-              "leftValue": "={{ $json[0][0].length }}",
-              "rightValue": 5,
-              "operator": {
-                "type": "number",
-                "operation": "gt"
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "type": "n8n-nodes-base.filter",
-      "typeVersion": 2.3,
-      "position": [
-        1760,
-        -128
-      ],
-      "id": "34104f30-e07c-401d-a246-20698e60a8fd",
-      "name": "Filter"
     },
     {
       "parameters": {
@@ -507,15 +289,15 @@
       "name": "HTTP Request3",
       "credentials": {
         "httpMultipleHeadersAuth": {
-          "id": "mrpX2pWqSNRcEND4",
-          "name": "Multiple Headers Auth account 2"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Hugging Face Auth"
         }
       }
     },
     {
       "parameters": {
         "operation": "sendPhoto",
-        "chatId": "865283266",
+        "chatId": "YOUR_TELEGRAM_CHAT_ID",
         "binaryData": true,
         "additionalFields": {
           "caption": "={{ $json[0][0] }}"
@@ -532,203 +314,21 @@
       "webhookId": "5961e649-7df2-467b-87bf-6b5542faba49",
       "credentials": {
         "telegramApi": {
-          "id": "8Fv0cWYOQwGVDJiA",
-          "name": "Telegram account 3"
+          "id": "YOUR_CREDENTIALS_ID",
+          "name": "Telegram account"
         }
       }
     }
   ],
   "connections": {
-    "Telegram Trigger": {
-      "main": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Basic LLM Chain": {
-      "main": [
-        [
-          {
-            "node": "Send a text message",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Google Gemini Chat Model": {
-      "ai_languageModel": [
-        [
-          {
-            "node": "Basic LLM Chain",
-            "type": "ai_languageModel",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in Python": {
-      "main": [
-        [
-          {
-            "node": "Send a text message2",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Aggregate",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Append or update row in sheet",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a text message": {
-      "main": [
-        [
-          {
-            "node": "Code in Python",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a text message2": {
-      "main": [
-        [
-          {
-            "node": "Code in JavaScript1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a text message3": {
-      "main": [
-        [
-          {
-            "node": "Code in JavaScript",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Aggregate": {
-      "main": [
-        [
-          {
-            "node": "Send a text message3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in JavaScript": {
-      "main": [
-        [
-          {
-            "node": "HTTP Request",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HTTP Request": {
-      "main": [
-        [
-          {
-            "node": "Send an audio file",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Code in JavaScript1": {
-      "main": [
-        [
-          {
-            "node": "Send a text message4",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a text message4": {
-      "main": [
-        [
-          {
-            "node": "HTTP Request2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HTTP Request2": {
-      "main": [
-        [
-          {
-            "node": "Filter",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Filter": {
-      "main": [
-        [
-          {
-            "node": "HTTP Request3",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "HTTP Request3": {
-      "main": [
-        [
-          {
-            "node": "Send a photo message1",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Send a photo message1": {
-      "main": [
-        []
-      ]
-    }
+    "Telegram Trigger": { "main": [[{ "node": "Basic LLM Chain", "type": "main", "index": 0 }]] },
+    "Basic LLM Chain": { "main": [[{ "node": "Send a text message", "type": "main", "index": 0 }]] },
+    "Google Gemini Chat Model": { "ai_languageModel": [[{ "node": "Basic LLM Chain", "type": "ai_languageModel", "index": 0 }]] },
+    "Code in Python": { "main": [[{ "node": "Send a text message2", "type": "main", "index": 0 }, { "node": "Aggregate", "type": "main", "index": 0 }, { "node": "Append or update row in sheet", "type": "main", "index": 0 }]] },
+    "Send a text message": { "main": [[{ "node": "Code in Python", "type": "main", "index": 0 }]] }
   },
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": false
-  },
-  "staticData": null,
-  "pinData": {},
-  "triggerCount": 0,
-  "meta": {
-    "templateCredsSetupCompleted": true
+    "binaryMode": "separate"
   }
 }
